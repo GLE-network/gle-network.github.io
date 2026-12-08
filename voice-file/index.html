@@ -807,9 +807,24 @@
 
   /* ===================== CONFIG: set these before publishing ===================== */
   var LOOM_URL = '';       // Loom embed URL for the short "how this works" clip
-  var BOOKING_LINK = 'https://booking.globallawexperts.com/joel/5-min-briefing';   // GLE 20-minute voice-file booking link
+  var BOOKING_LINK = 'https://booking.globallawexperts.com/joel/voice-file';   // GLE 20-minute voice-file booking link
+  function countryForSentence_(c) {
+    // "a lawyer in {{COUNTRY}}": add "the" where English needs it; "Other" or blank reads "their country".
+    c = String(c || '').trim();
+    if (!c || c.toLowerCase() === 'other') return 'their country';
+    var SPECIAL = {
+      'Congo (Democratic Republic of the)': 'the Democratic Republic of the Congo',
+      'Congo (Republic of the)': 'the Republic of the Congo'
+    };
+    if (SPECIAL[c]) return SPECIAL[c];
+    var THE = ['United Kingdom', 'United States', 'United Arab Emirates', 'Netherlands', 'Philippines',
+      'Bahamas', 'Gambia', 'Maldives', 'Marshall Islands', 'Solomon Islands', 'Central African Republic',
+      'Dominican Republic', 'Comoros'];
+    return THE.indexOf(c) >= 0 ? 'the ' + c : c;
+  }
+
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw9l6n1z7ZFU5sclXbPOTzfIpVZsN9JIxfnA62aaIrBvIf2UdbtDdJEvJRVBWHhE9XHtQ/exec';       // Apps Script web app URL; leave '' to console.log the payload instead
-  var EMAILS_PROMPT = false; // set true only when the backend's SEND_DAY0 is true
+  var EMAILS_PROMPT = true; // set true only when the backend's SEND_DAY0 is true
   var PAGE_LINK = '';      // this page's own public URL; leave '' to use window.location.href
   /* ================================================================================ */
 
@@ -1077,7 +1092,7 @@
     var text = PROMPT_TEMPLATE;
     text = replaceAll(text, '{{NEVER_SAY_SEEDS}}', seedsText);
     text = replaceAll(text, '{{PRACTICE_AREA}}', practiceForSentence);
-    text = replaceAll(text, '{{COUNTRY}}', data.country);
+    text = replaceAll(text, '{{COUNTRY}}', countryForSentence_(data.country));
     text = replaceAll(text, '{{FIRST_NAME}}', data.firstName);
     text = replaceAll(text, '{{NAME}}', fullName);
     text = replaceAll(text, '{{BOOKING_LINK}}', bookingLink);
