@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Protect your name from generic AI | Global Law Experts</title>
+<!-- Google tag (GA4, GLE property, same tag as globallawexperts.com) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-91FVT8VZFG"></script>
+<script id="ga4-config">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-91FVT8VZFG', { page_title: 'Voice file landing' });
+</script>
 <meta name="description" content="A free prompt that interviews you for about 20 minutes and writes a voice file your own AI follows when it drafts for you. Built by Global Law Experts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1115,10 +1123,18 @@
   if (countrySelect) { populateSelect(countrySelect, COUNTRIES); }
   if (practiceSelect) { populateSelect(practiceSelect, PRACTICE_AREAS.map(function(p){ return p.v; })); }
 
+  /* ---------- analytics (GA4): never blocks anything ---------- */
+  function track(name, params){
+    try { if (typeof window.gtag === 'function') { window.gtag('event', name, params || {}); } } catch (e) {}
+  }
+
   /* ---------- booking links ---------- */
   var bookingEls = [document.getElementById('glevf-booking-link-1'), document.getElementById('glevf-booking-link-2')];
   bookingEls.forEach(function(el){
-    if (el) { el.setAttribute('href', BOOKING_LINK || '#'); }
+    if (el) {
+      el.setAttribute('href', BOOKING_LINK || '#');
+      el.addEventListener('click', function(){ track('voice_file_booking_click', { link_id: el.id }); });
+    }
   });
 
   /* ---------- Loom ---------- */
@@ -1207,6 +1223,8 @@
       if (promptBox) { promptBox.value = fillPrompt(data); }
       if (emailedLine) { emailedLine.hidden = !(ENDPOINT && EMAILS_PROMPT); }
 
+      track('generate_lead', { lead_source: 'voice_file', practice_area: data.practiceArea || '', role: data.role || '' });
+
       if (landingView) { landingView.hidden = true; }
       if (thankyouView) {
         thankyouView.hidden = false;
@@ -1239,6 +1257,7 @@
   if (copyBtn) {
     copyBtn.addEventListener('click', function(){
       if (!promptBox) { return; }
+      track('voice_file_copy_prompt');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(promptBox.value).then(showCopied, fallbackCopy);
       } else {
