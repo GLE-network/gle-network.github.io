@@ -1173,6 +1173,9 @@
         referrer: form.referrer.value,
         submitted_at: form.submitted_at.value
       };
+      // Backend (Code.gs normaliseFields_) reads snake_case keys: send both.
+      data.first_name = data.firstName; data.last_name = data.lastName;
+      data.email = data.workEmail; data.practice_area = data.practiceArea;
 
       if (ENDPOINT) {
         try {
