@@ -491,6 +491,12 @@
     }
     html{ scroll-behavior:smooth; }
   }
+  .proof-line{ font-size:13.5px; color:var(--grey); margin:-4px 0 18px; }
+  .field-hint{ font-size:13px; color:var(--grey); margin:-6px 0 14px; }
+  .optional-label{ font-size:13px; font-weight:600; color:var(--grey); margin:6px 0 10px; text-transform:uppercase; letter-spacing:.04em; }
+  .form-note{ font-size:13px; color:var(--grey); margin:4px 0 12px; }
+  .form-note a, .faq-item a{ color:inherit; text-decoration:underline; }
+  .repeat-cta{ text-align:center; margin-top:28px; }
 </style>
 </head>
 <body id="glevf-root">
@@ -523,28 +529,104 @@
     </div>
   </section>
 
-  <section class="section" id="glevf-steps">
+  <section class="section" id="glevf-doors">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Three steps, about 20 minutes</h2>
+        <p class="eyebrow">Choose your route</p>
+        <h2>Build it yourself, or let us build it with you</h2>
       </div>
-      <div class="steps-grid">
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Tell us who you are</h3>
-          <p>Name, email, practice area and country. Under a minute, on this page.</p>
+      <div class="doors-grid">
+
+        <div class="door">
+          <h3>Build it yourself, free</h3>
+          <p class="small">Three boxes and your prompt appears on this page, ready to paste into Claude or ChatGPT. We email you a copy too.</p>
+          <p class="proof-line">12 questions, about 20 minutes, a six-section voice file and a first draft if you want one. From Global Law Experts, a network of 2,000 members across 105 countries.</p>
+
+          <form id="glevf-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="glevf-first-name">First name</label>
+                <input type="text" id="glevf-first-name" name="firstName" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="glevf-email">Work email</label>
+                <input type="email" id="glevf-email" name="workEmail" autocomplete="email" required>
+              </div>
+            </div>
+            <p class="field-hint">No client information needed. The interview runs in your own Claude or ChatGPT account, and we never see your answers.</p>
+            <div class="field">
+              <label for="glevf-practice-area">Practice area</label>
+              <select id="glevf-practice-area" name="practiceArea" required>
+                <option value="" disabled selected>Practice area</option>
+              </select>
+            </div>
+
+            <p class="optional-label">Optional, helps us tailor it</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="glevf-last-name">Last name</label>
+                <input type="text" id="glevf-last-name" name="lastName" autocomplete="family-name">
+              </div>
+              <div class="field">
+                <label for="glevf-firm">Firm</label>
+                <input type="text" id="glevf-firm" name="firm" autocomplete="organization">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="glevf-country">Country</label>
+                <select id="glevf-country" name="country">
+                  <option value="" selected>Country</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="glevf-role">Role</label>
+                <select id="glevf-role" name="role">
+                  <option value="" selected>Role</option>
+                <option value="Partner">Partner</option>
+                <option value="Managing partner">Managing partner</option>
+                <option value="BD or marketing">BD or marketing</option>
+                <option value="Associate">Associate</option>
+                <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <input type="hidden" id="glevf-utm-source" name="utm_source" value="">
+            <input type="hidden" id="glevf-utm-medium" name="utm_medium" value="">
+            <input type="hidden" id="glevf-utm-campaign" name="utm_campaign" value="">
+            <input type="hidden" id="glevf-utm-content" name="utm_content" value="">
+            <input type="hidden" id="glevf-ref" name="ref" value="">
+            <input type="hidden" id="glevf-landing-url" name="landing_url" value="">
+            <input type="hidden" id="glevf-referrer" name="referrer" value="">
+            <input type="hidden" id="glevf-submitted-at" name="submitted_at" value="">
+
+            <p class="form-note">We email you the prompt and, at most, two short follow-ups. Reply "stop" any time and we will not email you again. We never sell your details. <a href="https://globallawexperts.com/legal/privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+
+            <label class="consent" for="glevf-consent">
+              <input type="checkbox" id="glevf-consent" name="consent">
+              <span>Also send me GLE's newsletters (optional).</span>
+            </label>
+
+            <button type="submit" class="btn btn-block">Build my voice file</button>
+          </form>
         </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Interview your own AI</h3>
-          <p>Paste the prompt we hand you into Claude or ChatGPT. It asks 12 questions, one at a time, about 20 minutes, inside your own account.</p>
+
+        <div class="door">
+          <h3>Prefer not to touch AI?</h3>
+          <p>Book 20 minutes and we build it with you on the call instead. No chat window, no twelve questions to answer on your own, just a conversation with Joel.</p>
+          <p class="door-sub">What you leave with is the same</p>
+          <ul class="door-list">
+            <li>The same voice file, written down from the conversation instead of a chat window</li>
+            <li>A first draft in your own words, the same way the AI route offers one</li>
+            <li>The same steps afterwards to make it permanent in Claude or ChatGPT</li>
+          </ul>
+          <div class="door-foot">
+            <p class="door-byline">With Joel Gordon, Head of Marketing, Global Law Experts.</p>
+            <a id="glevf-booking-link-1" class="btn btn-block" href="#" target="_blank" rel="noopener">Book 20 minutes</a>
+          </div>
         </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Leave with your file and a draft</h3>
-          <p>A written voice file your AI can follow every time it drafts for you, a first piece of content, and the steps to make it permanent.</p>
-        </div>
+
       </div>
     </div>
   </section>
@@ -601,112 +683,7 @@
 
       </div>
       <p class="illustrative">The interview and the file above are illustrative examples, not a real client, so you can see the shape before you start.</p>
-    </div>
-  </section>
-
-  <section class="section" id="glevf-doors">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Choose your route</p>
-        <h2>Build it yourself, or let us build it with you</h2>
-      </div>
-      <div class="doors-grid">
-
-        <div class="door">
-          <h3>Build it yourself, free</h3>
-          <p class="small">Fill in your details and we will hand you the exact prompt to paste into Claude or ChatGPT.</p>
-
-          <form id="glevf-form" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="glevf-first-name">First name</label>
-                <input type="text" id="glevf-first-name" name="firstName" autocomplete="given-name" required>
-              </div>
-              <div class="field">
-                <label for="glevf-last-name">Last name</label>
-                <input type="text" id="glevf-last-name" name="lastName" autocomplete="family-name" required>
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="glevf-email">Work email</label>
-                <input type="email" id="glevf-email" name="workEmail" autocomplete="email" required>
-              </div>
-              <div class="field">
-                <label for="glevf-firm">Firm</label>
-                <input type="text" id="glevf-firm" name="firm" autocomplete="organization" required>
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="glevf-country">Country</label>
-                <select id="glevf-country" name="country" required>
-                  <option value="" disabled selected>Country</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="glevf-practice-area">Practice area</label>
-                <select id="glevf-practice-area" name="practiceArea" required>
-                  <option value="" disabled selected>Practice area</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="glevf-role">Role</label>
-              <select id="glevf-role" name="role" required>
-                <option value="" disabled selected>Select your role</option>
-                <option value="Partner">Partner</option>
-                <option value="Managing partner">Managing partner</option>
-                <option value="BD or marketing">BD or marketing</option>
-                <option value="Associate">Associate</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-
-            <input type="hidden" id="glevf-utm-source" name="utm_source" value="">
-            <input type="hidden" id="glevf-utm-medium" name="utm_medium" value="">
-            <input type="hidden" id="glevf-utm-campaign" name="utm_campaign" value="">
-            <input type="hidden" id="glevf-utm-content" name="utm_content" value="">
-            <input type="hidden" id="glevf-ref" name="ref" value="">
-            <input type="hidden" id="glevf-landing-url" name="landing_url" value="">
-            <input type="hidden" id="glevf-referrer" name="referrer" value="">
-            <input type="hidden" id="glevf-submitted-at" name="submitted_at" value="">
-
-            <label class="consent" for="glevf-consent">
-              <input type="checkbox" id="glevf-consent" name="consent" required>
-              <span>Email me the prompt and GLE's newsletters. Unsubscribe any time.</span>
-            </label>
-
-            <button type="submit" class="btn btn-block">Build my voice file</button>
-          </form>
-        </div>
-
-        <div class="door">
-          <h3>Prefer not to touch AI?</h3>
-          <p>Book 20 minutes and we build it with you on the call instead. No chat window, no twelve questions to answer on your own, just a conversation with Joel.</p>
-          <p class="door-sub">What you leave with is the same</p>
-          <ul class="door-list">
-            <li>The same voice file, written down from the conversation instead of a chat window</li>
-            <li>A first draft in your own words, the same way the AI route offers one</li>
-            <li>The same steps afterwards to make it permanent in Claude or ChatGPT</li>
-          </ul>
-          <div class="door-foot">
-            <p class="door-byline">With Joel Gordon, Head of Marketing, Global Law Experts.</p>
-            <a id="glevf-booking-link-1" class="btn btn-block" href="#" target="_blank" rel="noopener">Book 20 minutes</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="privacy-box">
-        <h3>What we store, and why</h3>
-        <p>The interview itself runs inside your own Claude or ChatGPT account. Global Law Experts never sees your answers, your voice file or your draft.</p>
-        <p>We store the details you give on this form, your name, email, firm, country and practice area, so we can send you the prompt and follow up about GLE membership.</p>
-      </div>
+      <p class="repeat-cta"><a href="#glevf-doors" class="btn">Build my voice file</a></p>
     </div>
   </section>
 
@@ -725,6 +702,11 @@
       <details class="faq-item">
         <summary>Is the draft it writes ready to post?</summary>
         <p>No tool writes a finished draft on its own. Every voice file carries a five-point check before anything carries your name, and every draft it writes is labelled DRAFT until you have read it.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What do you store?</summary>
+        <p>Only what you type into the form on this page: your name, email, practice area and anything optional you add. We use it to send you the prompt and to follow up about GLE membership. Details are in our <a href="https://globallawexperts.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
       </details>
 
       <details class="faq-item">
